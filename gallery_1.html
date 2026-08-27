@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="favicon_1.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devon Nandra — Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    /* DARK MODE */
+    --black: #0a0a0a;
+    --deep: #111111;
+    --surface: #181818;
+    --card: #1f1f1f;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0ece4;
+    --muted: #888880;
+    --accent: #c9a96e;
+    --accent-blue: #6ea8c9;
+  }
+
+    /* LIGHT MODE */
+    body.light-mode {
+      --black: #f5f3ef;
+      --deep: #ebe8e2;
+      --surface: #e3e0d9;
+      --card: #faf9f6;
+
+      --border: rgba(0,0,0,0.10);
+      --border-hover: rgba(0,0,0,0.20);
+
+      --text: #171717;
+      --muted: #66635e;
+
+      --accent: #9a7638;
+      --accent-blue: #4d7f9c;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 4rem;
+    background: color-mix(in srgb, var(--black) 96%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 300; letter-spacing: 0.1em;
+    color: var(--text); text-decoration: none;
+  }
+  .nav-back {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    color: var(--muted); text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 0.5rem 1.2rem;
+    line-height: 1;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .nav-back:hover { color: var(--accent); border-color: var(--accent); }
+  .nav-back-arrow {
+    font-size: 0.85rem; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* HEADER */
+  .page-header {
+    padding: 10rem 4rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-label {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--accent); display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+  }
+  .header-label::before { content: ''; display: block; width: 30px; height: 1px; background: var(--accent); }
+  .header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300; line-height: 1;
+  }
+  .header-title em { font-style: italic; color: var(--accent); }
+  .header-count { margin-top: 0.8rem; font-size: 0.8rem; color: var(--muted); }
+  .header-count span { color: var(--accent); }
+
+  /* FILTER */
+.filter-bar {
+  padding: 0 4rem;
+  display: flex; align-items: center; gap: 0;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 73px; z-index: 50;
+  background: color-mix(in srgb, var(--black) 97%, transparent);
+  backdrop-filter: blur(12px);
+}
+  .filter-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted);
+    padding: 1.1rem 1.4rem;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .filter-btn:hover { color: var(--text); }
+  .filter-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .filter-btn.active-blue { color: var(--accent-blue); border-bottom-color: var(--accent-blue); }
+  .filter-sep { width: 1px; height: 14px; background: var(--border); }
+  .filter-count { margin-left: auto; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.08em; }
+
+  /* ══════════════════════════════
+     MASONRY-STYLE MIXED GRID
+     Pakai CSS columns untuk efek mixed ratio
+     ══════════════════════════════ */
+  .gallery-wrap { padding: 3rem 4rem 6rem; }
+
+  .masonry-grid {
+    column-count: 3;
+    column-gap: 6px;
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 6px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--card);
+    display: block;
+  }
+
+  /* Frame wrapper — rasio ditentukan oleh class */
+  .masonry-item .frame {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  /* Vertikal 4:5 */
+  .masonry-item.vertical .frame { padding-top: 125%; }
+
+  /* Horizontal 5:4 / landscape */
+  .masonry-item.horizontal .frame { padding-top: 80%; }
+
+  /* Square 1:1 */
+  .masonry-item.square .frame { padding-top: 100%; }
+
+  /* Wide 16:9 */
+  .masonry-item.wide .frame { padding-top: 56.25%; }
+
+  .masonry-item img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+  .masonry-item:hover img { transform: scale(1.04); }
+
+  /* Placeholder */
+  .ph {
+    position: absolute; inset: 0;
+    background: var(--surface);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 6px;
+  }
+  .ph.aerial { background: #0c1418; }
+  .ph.vid { background: #141010; }
+  .ph.vid-drone { background: #0c1418; }
+  .ph-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: rgba(255,255,255,0.06); }
+  .ph-txt { font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.1); }
+
+  /* Video play button */
+  .play-wrap {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play-circle {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(10,10,10,0.65);
+    border: 1px solid rgba(201,169,110,0.55);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 1.1rem;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .play-circle.drone { border-color: rgba(110,168,201,0.55); color: var(--accent-blue); }
+  .masonry-item:hover .play-circle { background: var(--accent); color: #0a0a0a; transform: scale(1.08); }
+  .masonry-item:hover .play-circle.drone { background: var(--accent-blue); color: #0a0a0a; }
+
+  /* Tint */
+  .tint {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(135deg, rgba(201,169,110,0.06) 0%, transparent 60%);
+  }
+  .tint.drone { background: linear-gradient(135deg, rgba(110,168,201,0.08) 0%, transparent 60%); }
+
+  /* Badge */
+  .badge {
+    position: absolute; top: 10px; left: 10px; z-index: 4;
+    font-size: 0.55rem; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 3px 8px;
+    background: rgba(10,10,10,0.78);
+    border: 1px solid rgba(201,169,110,0.28);
+    color: var(--accent);
+  }
+  .badge.drone { border-color: rgba(110,168,201,0.28); color: var(--accent-blue); }
+  .alt-badge {
+    position: absolute; top: 10px; right: 10px; z-index: 4;
+    font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 3px 7px;
+    background: rgba(10,10,10,0.78);
+    border: 1px solid rgba(110,168,201,0.22);
+    color: var(--accent-blue);
+  }
+
+  /* Overlay */
+  .overlay {
+    position: absolute; inset: 0; z-index: 3;
+    background: linear-gradient(to top, rgba(0,0,0,0.84) 0%, transparent 50%);
+    opacity: 0; transition: opacity 0.35s;
+    display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 1rem;
+  }
+  .masonry-item:hover .overlay { opacity: 1; }
+  .ov-cat { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+  .ov-cat.blue { color: var(--accent-blue); }
+  .ov-title { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 300; color: white; line-height: 1.2; }
+  .ov-meta { font-size: 0.62rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+  /* ── TAMBAHAN: Overlay mobile hanya di bagian bawah ── */
+   /*@media (hover: none) {
+    .overlay {
+      position: absolute;
+      top: auto; bottom: 0; left: 0; right: 0;
+      height: 45%;
+      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.4) 70%, transparent 100%);
+      opacity: 1 !important;
+    }
+    .ov-cat { font-size: 0.55rem; }
+    .ov-title { font-size: 0.88rem; }
+    .ov-meta { font-size: 0.58rem; }
+  }*/
+
+  /* LIGHTBOX FOTO */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,0,0.96);
+    align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .lightbox.open { display: flex; }
+  .lb-inner { position: relative; width: 100%; max-width: 920px; }
+  .lb-img { width: 100%; max-height: 85vh; object-fit: contain; display: block; }
+  .lb-video { width: 100%; padding-top: 56.25%; position: relative; }
+  .lb-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+  .lb-close {
+    position: fixed; top: 1.4rem; right: 1.8rem;
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); cursor: pointer;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .lb-close:hover { color: var(--text); border-color: var(--muted); }
+  .lb-prev, .lb-next {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); cursor: pointer;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .lb-prev { left: 1.2rem; }
+  .lb-next { right: 1.2rem; }
+  .lb-prev:hover, .lb-next:hover { color: var(--accent); border-color: var(--accent); }
+  .lb-caption { margin-top: 1rem; text-align: center; }
+  .lb-caption .lbc-cat { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .lb-caption .lbc-cat.blue { color: var(--accent-blue); }
+  .lb-caption .lbc-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; color: var(--text); }
+  .lb-caption .lbc-meta { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+  /* EMPTY */
+  .empty-state {
+    display: none; text-align: center;
+    padding: 6rem 2rem; color: var(--muted);
+    font-size: 0.9rem; letter-spacing: 0.05em;
+    width: 100%;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; }
+
+  /* RESPONSIVE */
+@media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .page-header { padding: 8rem 1.5rem 2rem; }
+    .filter-bar { padding: 0 1.5rem; overflow-x: auto; top: 65px; }
+    .gallery-wrap { padding: 2rem 1.5rem 5rem; }
+    .masonry-grid { column-count: 2; column-gap: 4px; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+    .lb-prev { left: 0.4rem; }
+    .lb-next { right: 0.4rem; }
+
+     /* ── TAMBAHAN di sini ── */
+     .nav-back-arrow {
+      position: relative;
+      top: -1px;
+  }
+
+}
+  @media (max-width: 480px) {
+    .masonry-grid { column-count: 2; column-gap: 3px; }
+    .masonry-item { margin-bottom: 3px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Devon Nandra</a>
+  <a href="index.html" class="nav-back"> Back
+  </a>
+</nav>
+
+<div class="page-header">
+  <div class="header-label">Portfolio</div>
+  <h1 class="header-title">All <em>works</em></h1>
+  <p class="header-count">Menampilkan <span id="countDisplay">0</span> karya</p>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterGallery('all',this)">All</button>
+  <div class="filter-sep"></div>
+  <button class="filter-btn" onclick="filterGallery('personal-project',this)"> Personal Project</button>
+  <div class="filter-sep"></div>
+  <button class="filter-btn" onclick="filterGallery('property',this)">Property</button>
+  <div class="filter-sep"></div>
+  <button class="filter-btn" onclick="filterGallery('commercial',this)">Commercial</button>
+  <div class="filter-sep"></div>
+  <button class="filter-btn" onclick="filterGallery('aerial-video',this)">Aerial Video</button>
+  <span class="filter-count" id="filterCount"></span>
+</div>
+
+<div class="gallery-wrap">
+  <div class="masonry-grid" id="galleryGrid">
+
+    <!-- ════════════════════════════════════════
+         ALL 
+         vertical  = 4:5  (portrait)
+         horizontal = 5:4 (landscape)
+         square    = 1:1
+         Campur sesukamu!
+         ════════════════════════════════════════ -->
+
+    <div class="masonry-item vertical" data-type="personal-project" data-title="Silent Grace" data-cat="Portrait" data-src="Dashboard IMG/Camera/Camera_KSN.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Dashboard IMG/Camera/Camera_KSN.jpg" alt="Silent Grace" style="object-position:center 70%;">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Portrait</div><div class="ov-title">Silent Grace</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item horizontal" data-type="personal-project" data-title="Ulun Danu Beratan" data-cat="Landscape" data-src="Dashboard IMG/Camera/Camera_UlunDanuBeratan.JPG" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Dashboard IMG/Camera/Camera_UlunDanuBeratan.JPG" alt="Ulun Danu Beratan">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Landscape</div><div class="ov-title">Ulun Danu Beratan</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item horizontal" data-type="personal-project" data-title="City Nights" data-cat="Long Exposure" data-src="Dashboard IMG/Camera/Camera_LongExsposure.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Dashboard IMG/Camera/Camera_LongExsposure.jpg" alt="Long Exposure">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Long Exposure</div><div class="ov-title">City Nights</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item horizontal" data-type="personal-project" data-title="Melasti Event" data-cat="Ritual" data-src="Dashboard IMG/Camera/Camera_MelastiEvent.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Dashboard IMG/Camera/Camera_MelastiEvent.jpg" alt="Melasti Event">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Ritual</div><div class="ov-title">Melasti Event</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item horizontal" data-type="personal-project" data-title="Product Shoot" data-cat="Commercial" data-src="Dashboard IMG/Camera/Camera_FoodProduk.JPG" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Dashboard IMG/Camera/Camera_FoodProduk.JPG" alt="Product Shoot">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Commercial</div><div class="ov-title">Product Shoot</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item wide" data-type="personal-project" data-title="Fashion Story" data-cat="Editorial" data-src="Dashboard IMG/Camera/Camera_DuoPotrait.JPG" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Dashboard IMG/Camera/Camera_DuoPotrait.JPG" alt="Fashion Story">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Editorial</div><div class="ov-title">Fashion Story</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item vertical" data-type="personal-project" data-title="Coconut Tree" data-cat="Nature" data-src="Gallery/Camera_coconut_tree.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Gallery/Camera_coconut_tree.jpg" alt="Nature">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Nature</div><div class="ov-title">Coconut Tree</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item wide" data-type="personal-project" data-title="Fiji Waterfall" data-cat="Nature · 109m" data-src="Aerial_FijiWaterfall.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Aerial_FijiWaterfall.jpg" alt="Fiji Waterfall">
+        <div class="badge drone">Aerial</div>
+        <div class="alt-badge">↑ 109m</div>
+        <div class="overlay"><div class="ov-cat blue">Nature · 109m</div><div class="ov-title">Fiji Waterfall</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item wide" data-type="personal-project" data-title="Fashion Story" data-cat="Editorial" data-src="Gallery/Camera_2person.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Gallery/Camera_2person.jpg" alt="Fashion Story">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Ritual</div><div class="ov-title">Mulang pekelem</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item wide" data-type="personal-project" data-title="Fashion Story" data-cat="Editorial" data-src="Gallery/Cammera_Ritual.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Gallery/Cammera_Ritual.jpg" alt="Fashion Story">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Ritual</div><div class="ov-title">Mulang pekelem</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item wide" data-type="commercial" data-title="Dreamland Beach" data-cat="Running Event · 100m" data-src="Dashboard IMG/Aerial/Aerial_Running Club.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Dashboard IMG/Aerial/Aerial_Running Club.jpg" alt="Segaara Waves">
+        <div class="badge drone">Aerial</div>
+        <div class="alt-badge">↑ 100m</div>
+        <div class="overlay"><div class="ov-cat blue">Running Event · 100m</div><div class="ov-title">Segaara Waves</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item wide" data-type="personal-project" data-title="Rice Field" data-cat="Nature · 100m" data-src="Dashboard IMG/Aerial/Aerial_Padi.JPG" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Dashboard IMG/Aerial/Aerial_Padi.JPG" alt="Rice Field">
+        <div class="badge drone">Aerial</div>
+        <div class="alt-badge">↑ 100m</div>
+        <div class="overlay"><div class="ov-cat blue">Nature · 100m</div><div class="ov-title">Rice Field</div></div>
+      </div>
+    </div>
+
+
+
+    <!-- ════════════════════════════════════════
+         PROPERTY
+         ════════════════════════════════════════ -->
+    <div class="masonry-item wide" data-type="property" data-title="Villa Overview" data-cat="Property · 100m" data-src="Dashboard IMG/Aerial/Aerial_property.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Dashboard IMG/Aerial/Aerial_property.jpg" alt="Villa Overview">
+        <div class="badge drone">Aerial</div>
+        <div class="alt-badge">↑ 100m</div>
+        <div class="overlay"><div class="ov-cat blue">Property · 100m</div><div class="ov-title">Villa Overview</div></div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         Commercial Wdding  
+         ════════════════════════════════════════ -->
+    <div class="masonry-item wide" data-type="commercial" data-title="Karangasem - Bali" data-cat="Wedding" data-src="Gallery/Commercial/Wedding/1.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Gallery/Commercial/Wedding/1.jpg" alt="Fashion Story">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Wedding</div><div class="ov-title">Karangasem - Bali</div></div>
+      </div>
+    </div>
+
+     <div class="masonry-item wide" data-type="commercial" data-title="Karangasem - Bali" data-cat="Wedding" data-src="Gallery/Commercial/Wedding/2.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Gallery/Commercial/Wedding/2.jpg" alt="Fashion Story">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Wedding</div><div class="ov-title">Karangasem - Bali</div></div>
+      </div>
+    </div>
+
+     <div class="masonry-item wide" data-type="commercial" data-title="Karangasem - Bali" data-cat="Wedding" data-src="Gallery/Commercial/Wedding/3.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Gallery/Commercial/Wedding/3.jpg" alt="Fashion Story">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Wedding</div><div class="ov-title">Karangasem - Bali</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item wide" data-type="commercial" data-title="Karangasem - Bali" data-cat="Wedding" data-src="Gallery/Commercial/Wedding/4.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Gallery/Commercial/Wedding/4.jpg" alt="Fashion Story">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Wedding</div><div class="ov-title">Karangasem - Bali</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item wide" data-type="commercial" data-title="Karangasem - Bali" data-cat="Wedding" data-src="Gallery/Commercial/Wedding/5.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Gallery/Commercial/Wedding/5.jpg" alt="Fashion Story">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Wedding</div><div class="ov-title">Karangasem - Bali</div></div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         Commercial Running Club  
+         ════════════════════════════════════════ -->
+    <div class="masonry-item vertical" data-type="commercial" data-title="Segaara Waves" data-cat="Running Club" data-src="Gallery/Commercial/Running Club/1.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Gallery/Commercial/Running Club/1.jpg" alt="Fashion Story">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Running Club</div><div class="ov-title">Segaara Waves</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item vertical" data-type="commercial" data-title="Segaara Waves" data-cat="Running Club" data-src="Gallery/Commercial/Running Club/2.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Gallery/Commercial/Running Club/2.jpg" alt="Fashion Story">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Running Club</div><div class="ov-title">Segaara Waves</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item vertical" data-type="commercial" data-title="Segaara Waves" data-cat="Running Club" data-src="Gallery/Commercial/Running Club/3.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Gallery/Commercial/Running Club/3.jpg" alt="Fashion Story">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Running Club</div><div class="ov-title">Segaara Waves</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item wide" data-type="commercial" data-title="Segaara Waves" data-cat="Running Club" data-src="Gallery/Commercial/Running Club/4.jpg" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Gallery/Commercial/Running Club/4.jpg" alt="Fashion Story">
+        <div class="badge">Photo</div>
+        <div class="overlay"><div class="ov-cat">Running Club</div><div class="ov-title">Segaara Waves</div></div>
+      </div>
+    </div>
+
+    <!--<div class="masonry-item wide" data-type="commercial" data-title="Villa Overview" data-cat="Property · 100m" data-src="Dashboard IMG/Aerial_property.JPG" onclick="openPhoto(this)">
+      <div class="frame">
+        <img src="Dashboard IMG/Aerial_property.JPG" alt="Villa Overview">
+        <div class="badge drone">Aerial</div>
+        <div class="alt-badge">↑ 100m</div>
+        <div class="overlay"><div class="ov-cat blue">Property · 100m</div><div class="ov-title">Villa Overview</div></div>
+      </div>
+    </div> -->
+
+    <!-- ════════════════════════════════════════
+         VIDEO — Ganti YOUTUBE_ID dengan ID asli
+         wide = 16:9 cocok untuk video
+         ════════════════════════════════════════ -->
+
+    <div class="masonry-item wide" data-type="video" data-title="A Day Worth Remembering" data-cat="Wedding Film" data-meta="4:32 — 2024" data-youtube="YOUTUBE_ID_1" onclick="openVideo(this)">
+      <div class="frame">
+        <div class="ph vid"><span class="ph-num">▶</span><span class="ph-txt">Ganti dengan thumbnail</span></div>
+        <div class="tint"></div>
+        <div class="badge">Video</div>
+        <div class="play-wrap"><div class="play-circle">&#9654;</div></div>
+        <div class="overlay"><div class="ov-cat">Wedding Film</div><div class="ov-title">A Day Worth Remembering</div><div class="ov-meta">4:32 — 2024</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item vertical" data-type="video" data-title="The Story of Origin" data-cat="Brand Film" data-meta="2:15 — 2024" data-youtube="YOUTUBE_ID_2" onclick="openVideo(this)">
+      <div class="frame">
+        <div class="ph vid"><span class="ph-num">▶</span><span class="ph-txt">Ganti dengan thumbnail</span></div>
+        <div class="tint"></div>
+        <div class="badge">Video</div>
+        <div class="play-wrap"><div class="play-circle">&#9654;</div></div>
+        <div class="overlay"><div class="ov-cat">Brand Film</div><div class="ov-title">The Story of Origin</div><div class="ov-meta">2:15 — 2024</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item horizontal" data-type="video" data-title="Fragments of Light" data-cat="Documentary" data-meta="12:48 — 2023" data-youtube="YOUTUBE_ID_3" onclick="openVideo(this)">
+      <div class="frame">
+        <div class="ph vid"><span class="ph-num">▶</span><span class="ph-txt">Ganti dengan thumbnail</span></div>
+        <div class="tint"></div>
+        <div class="badge">Video</div>
+        <div class="play-wrap"><div class="play-circle">&#9654;</div></div>
+        <div class="overlay"><div class="ov-cat">Documentary</div><div class="ov-title">Fragments of Light</div><div class="ov-meta">12:48 — 2023</div></div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         AERIAL VIDEO
+         ════════════════════════════════════════ -->
+
+    <div class="masonry-item wide" data-type="aerial-video" data-title="Edge of the Sea" data-cat="Coastal Drone" data-meta="3:20 — 4K — 2024" data-youtube="YOUTUBE_ID_DRONE_1" onclick="openVideo(this)">
+      <div class="frame">
+        <div class="ph vid-drone"><span class="ph-num" style="color:rgba(110,168,201,0.15)">▶</span><span class="ph-txt">Ganti dengan thumbnail</span></div>
+        <div class="tint drone"></div>
+        <div class="badge drone">Aerial Video</div>
+        <div class="alt-badge">↑ 120m</div>
+        <div class="play-wrap"><div class="play-circle drone">&#9654;</div></div>
+        <div class="overlay"><div class="ov-cat blue">Coastal Drone</div><div class="ov-title">Edge of the Sea</div><div class="ov-meta">3:20 — 4K — 2024</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item horizontal" data-type="aerial-video" data-title="Luxury Property Tour" data-cat="Real Estate" data-meta="2:45 — 4K — 2024" data-youtube="YOUTUBE_ID_DRONE_2" onclick="openVideo(this)">
+      <div class="frame">
+        <div class="ph vid-drone"><span class="ph-num" style="color:rgba(110,168,201,0.15)">▶</span><span class="ph-txt">Ganti dengan thumbnail</span></div>
+        <div class="tint drone"></div>
+        <div class="badge drone">Aerial Video</div>
+        <div class="alt-badge">↑ 80m</div>
+        <div class="play-wrap"><div class="play-circle drone">&#9654;</div></div>
+        <div class="overlay"><div class="ov-cat blue">Real Estate</div><div class="ov-title">Luxury Property Tour</div><div class="ov-meta">2:45 — 4K — 2024</div></div>
+      </div>
+    </div>
+
+    <div class="masonry-item vertical" data-type="aerial-video" data-title="Island from Above" data-cat="Travel Film" data-meta="5:10 — 4K — 2023" data-youtube="YOUTUBE_ID_DRONE_3" onclick="openVideo(this)">
+      <div class="frame">
+        <div class="ph vid-drone"><span class="ph-num" style="color:rgba(110,168,201,0.15)">▶</span><span class="ph-txt">Ganti dengan thumbnail</span></div>
+        <div class="tint drone"></div>
+        <div class="badge drone">Aerial Video</div>
+        <div class="alt-badge">↑ 100m</div>
+        <div class="play-wrap"><div class="play-circle drone">&#9654;</div></div>
+        <div class="overlay"><div class="ov-cat blue">Travel Film</div><div class="ov-title">Island from Above</div><div class="ov-meta">5:10 — 4K — 2023</div></div>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState">Tidak ada karya di kategori ini.</div>
+  </div>
+</div>
+
+<!-- LIGHTBOX FOTO -->
+<div class="lightbox" id="lbPhoto" onclick="closeBg(event,'lbPhoto')">
+  <button class="lb-prev" onclick="nav(-1)">←</button>
+  <button class="lb-next" onclick="nav(1)">→</button>
+  <div class="lb-inner">
+    <img class="lb-img" id="lbImg" src="" alt="">
+    <div class="lb-caption">
+      <div class="lbc-cat" id="lbCat"></div>
+      <div class="lbc-title" id="lbTitle"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX VIDEO -->
+<div class="lightbox" id="lbVideo" onclick="closeBg(event,'lbVideo')">
+  <button class="lb-close" onclick="close('lbVideo')">✕</button>
+  <div class="lb-inner">
+    <div class="lb-video">
+      <iframe id="lbIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+    <div class="lb-caption">
+      <div class="lbc-cat" id="lbVCat"></div>
+      <div class="lbc-title" id="lbVTitle"></div>
+      <div class="lbc-meta" id="lbVMeta"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Devon Nandra · Satu Frame</p>
+  <p>Photography · Videography · Aerial Drone — Bali</p>
+</footer>
+
+<script>
+//--THEME SYNC--
+function applyTheme() {
+    const theme = localStorage.getItem('theme') || 'dark';
+
+    if (theme === 'light') {
+        document.body.classList.add('light-mode');
+    } else {
+      document.body.classList.remove('light-mode');
+    }
+  }
+
+//Terapkan theme saat halaman digunakan
+applyTheme();
+
+  let curFilter = 'all';
+  let photoList = [];
+  let curIdx = 0;
+
+  // ── FILTER ──
+  function filterGallery(type, btn) {
+    curFilter = type;
+    const items = document.querySelectorAll('.masonry-item');
+    let count = 0;
+    items.forEach(el => {
+      const show = type === 'all' || el.dataset.type === type;
+      el.style.display = show ? 'block' : 'none';
+      if (show) count++;
+    });
+    document.getElementById('countDisplay').textContent = count;
+    document.getElementById('filterCount').textContent = count + ' karya';
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active','active-blue'));
+    const isBlue = type === 'aerial-photo' || type === 'aerial-video';
+    btn.classList.add(isBlue ? 'active-blue' : 'active');
+    document.getElementById('emptyState').style.display = count === 0 ? 'block' : 'none';
+  }
+
+  // ── LIGHTBOX FOTO ──
+  function openPhoto(el) {
+    photoList = Array.from(document.querySelectorAll('.masonry-item[data-src]'))
+      .filter(i => i.style.display !== 'none');
+    curIdx = photoList.indexOf(el);
+    showPhoto(el);
+    document.getElementById('lbPhoto').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function showPhoto(el) {
+    document.getElementById('lbImg').src = el.dataset.src;
+    document.getElementById('lbTitle').textContent = el.dataset.title;
+    const catEl = document.getElementById('lbCat');
+    catEl.textContent = el.dataset.cat;
+    catEl.className = 'lbc-cat' + (el.dataset.type.includes('aerial') ? ' blue' : '');
+  }
+
+  function nav(dir) {
+    curIdx = (curIdx + dir + photoList.length) % photoList.length;
+    showPhoto(photoList[curIdx]);
+  }
+
+  // ── LIGHTBOX VIDEO ──
+  function openVideo(el) {
+    const ytId = el.dataset.youtube;
+    document.getElementById('lbIframe').src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+    document.getElementById('lbVTitle').textContent = el.dataset.title;
+    const catEl = document.getElementById('lbVCat');
+    catEl.textContent = el.dataset.cat;
+    catEl.className = 'lbc-cat' + (el.dataset.type.includes('aerial') ? ' blue' : '');
+    document.getElementById('lbVMeta').textContent = el.dataset.meta || '';
+    document.getElementById('lbVideo').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  // ── CLOSE ──
+  function close(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+    if (id === 'lbVideo') document.getElementById('lbIframe').src = '';
+  }
+
+  function closeBg(e, id) {
+    if (e.target === e.currentTarget) close(id);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { close('lbPhoto'); close('lbVideo'); }
+    if (e.key === 'ArrowLeft') nav(-1);
+    if (e.key === 'ArrowRight') nav(1);
+  });
+
+  // ── INIT ──
+  window.addEventListener('DOMContentLoaded', () => {
+    const total = document.querySelectorAll('.masonry-item').length;
+    document.getElementById('countDisplay').textContent = total;
+    document.getElementById('filterCount').textContent = total + ' karya';
+  });
+</script>
+</body>
+</html>

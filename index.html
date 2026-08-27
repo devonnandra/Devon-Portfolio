@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="favicon_1.svg">
+<link rel="shortcut icon" href="favicon_1.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devon Nandra — Photographer, Videographer & Drone Pilot</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #0a0a0a;
+    --deep: #111111;
+    --surface: #181818;
+    --card: #1f1f1f;
+
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+
+    --text: #f0ece4;
+    --muted: #888880;
+
+    --accent: #c9a96e;
+    --accent-blue: #6ea8c9;
+    
+    /*HERO IMAGE OVERLAY - DARK*/
+    --hero-overlay-start: rgba(10,10,10,0.96);
+    --hero-overlay-mid: rgba(10,10,10,0.78);
+    --hero-overlay-soft: rgba(10,10,10,0.42);
+    --hero-overlay-end: rgba(10,10,10,0);
+  
+    --hero-glow: rgba(201,169,110,0.06);
+    --hero-glow-secondary: rgba(80,60,40,0.12);
+    --grid-line: rgba(255,255,255,0.02);
+    --nav-bg: rgba(10,10,10,0.86);
+}
+
+/* =========================
+   LIGHT MODE
+========================= */
+body.light-mode {
+  --black: #f5f3ef;
+  --deep: #ebe8e2;
+  --surface: #e3e0d9;
+  --card: #ffffff;
+
+  --border: rgba(20,20,20,0.10);
+  --border-hover: rgba(20,20,20,0.20);
+
+  --text: #171717;
+  --muted: #686868;
+
+  --accent: #9b7435;
+  --accent-blue: #4d7f9e;
+
+  /* HERO IMAGE OVERLAY — LIGHT */
+  --hero-overlay-start: rgba(245,243,239,0.96);
+  --hero-overlay-mid: rgba(245,243,239,0.78);
+  --hero-overlay-soft: rgba(245,243,239,0.38);
+  --hero-overlay-end: rgba(245,243,239,0);
+
+  --hero-glow: rgba(154,118,55,0.08);
+  --hero-glow-secondary: rgba(100,90,70,0.06);
+  --grid-line: rgba(20,20,20,0.055);
+}
+/* LIGHT MODE */
+body.light-mode {
+  --black: #f5f3ef;
+  --deep: #ebe8e2;
+  --surface: #e3e0d9;
+  --card: #ffffff;
+  --border: rgba(0,0,0,0.10);
+  --border-hover: rgba(0,0,0,0.20);
+  --text: #171717;
+  --muted: #6f6f69;
+  --accent: #9a7637;
+  --accent-blue: #397da3;
+}
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    right: 0;
+    z-index: 200;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 1.5rem 4rem;
+
+    background: color-mix(in srgb, var(--black) 88%, transparent);
+    backdrop-filter: blur(12px);
+    --webkit-backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* =========================
+   HAMBURGER
+  ========================= */
+  .hamburger {
+    display: none;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    position: relative;
+    z-index: 201;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--text);
+
+    transform-origin: center;
+    transition: 
+      transform 0.35s ease,
+      opacity 0.35s ease,
+      background 0.3s ease;
+  }
+
+ /* ☰ → ✕ */
+
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scale(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* THEME SWITCH */
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    color 0.3s ease;
+  margin-left: 1.5rem;
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: rotate(15deg);
+}
+.theme-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+  /* MOBILE MENU */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: color-mix(in srgb, var(--black) 96%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+      opacity 0.35s ease,
+      pointer-events 0.3s ease;
+  }
+  .mobile-menu.open { 
+    opacity: 1; 
+    pointer-events: auto; 
+  }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--accent); }
+  .mobile-menu-divider {
+    width: 40px; 
+    height: 1px; 
+    background: var(--border); 
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+      linear-gradient(
+        to right,
+        var(--hero-overlay-start) 0%,
+        var(--hero-overlay-start) 15%,
+        var(--hero-overlay-mid) 32%,
+        var(--hero-overlay-soft) 50%,
+        var(--hero-overlay-end) 70%
+      ),
+      url(" IMG/Camera_UlunDanuBeratan.jpg"); /*overlay background dashboard*/
+  
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+  .hero-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      var(--grid-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      var(--grid-line) 1px,
+      transparent 1px
+    );
+
+  background-size: 80px 80px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 30%,
+      black 70%,
+      transparent 100%
+    );
+}
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem; position: relative;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--accent); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 300; line-height: 0.9; letter-spacing: -0.02em; position: relative;
+  }
+  .hero-title em { font-style: italic; color: var(--accent); }
+  .hero-sub { margin-top: 2rem; font-size: 1rem; color: var(--muted); max-width: 420px; line-height: 1.8; position: relative; }
+  .hero-cta { margin-top: 3rem; display: flex; gap: 1.5rem; align-items: center; position: relative; }
+  .hero-services { margin-top: 3rem; display: flex; gap: 2rem; position: relative; flex-wrap: wrap; }
+  .hero-service-tag { display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .hero-service-tag .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .hero-service-tag.drone .dot { background: var(--accent-blue); }
+  .hero-scroll {
+    position: absolute; right: 4rem; bottom: 5rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+    color: var(--muted); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+  .hero-scroll::after { content: ''; width: 1px; height: 60px; background: linear-gradient(to bottom, var(--muted), transparent); }
+
+  /* BUTTONS */
+  .btn-primary {
+    background: var(--accent); color: #0a0a0a; border: none;
+    padding: 0.9rem 2.2rem; font-size: 0.8rem; letter-spacing: 0.15em;
+    text-transform: uppercase; text-decoration: none; font-weight: 500;
+    transition: opacity 0.3s, transform 0.3s; cursor: pointer; display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--muted); text-decoration: none; font-size: 0.8rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    border-bottom: 1px solid var(--border); padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+
+  /* SECTION BASE */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--accent); display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+  }
+  .section-label::before { content: ''; display: block; width: 30px; height: 1px; background: var(--accent); }
+  .section-label.blue { color: var(--accent-blue); }
+  .section-label.blue::before { background: var(--accent-blue); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; line-height: 1.1; margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .section-title em.blue { color: var(--accent-blue); }
+  .section-desc { color: var(--muted); max-width: 500px; margin-bottom: 0; }
+
+  /* SECTION BADGE */
+  .section-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid var(--border); padding: 0.3rem 0.9rem;
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 3rem;
+  }
+  .section-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .section-badge.drone-badge .dot { background: var(--accent-blue); }
+  .section-badge.drone-badge { color: var(--accent-blue); border-color: rgba(110,168,201,0.2); }
+
+  /* GALLERY */
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(12, 1fr);
+    gap: 5px; background: transparent; margin-top: 3rem;
+  }
+  .gallery-item { background: var(--card); overflow: hidden; position: relative; cursor: pointer; }
+  .gallery-item:nth-child(1) { grid-column: span 7; grid-row: span 2; }
+  .gallery-item:nth-child(2) { grid-column: span 5; }
+  .gallery-item:nth-child(3) { grid-column: span 5; }
+  .gallery-item:nth-child(4) { grid-column: span 4; }
+  .gallery-item:nth-child(5) { grid-column: span 4; }
+  .gallery-item:nth-child(6) { grid-column: span 4; }
+  .gallery-placeholder {
+    width: 100%; padding-top: 70%;
+    background: var(--surface); position: relative; overflow: hidden;
+  }
+  .gallery-placeholder {
+  width: 100%;
+  padding-top: 70%;
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-placeholder img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+  transition: transform 0.6s ease;
+}
+
+/* Gradient lembut di atas foto */
+.gallery-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  background: linear-gradient(
+    135deg,
+    rgba(201, 169, 110, 0.08) 0%,
+    transparent 60%
+  );
+}
+
+/* Gradient khusus foto aerial */
+.gallery-placeholder.aerial-ph::after {
+  background: linear-gradient(
+    135deg,
+    rgba(110, 168, 201, 0.10) 0%,
+    transparent 60%
+  );
+}
+
+/* Zoom saat hover */
+.gallery-item:hover .gallery-placeholder img {
+  transform: scale(1.08);
+}
+
+  .photo-event { object-position: center; transform: scale(1.15); }
+  .photo-fashion { object-position: center 70%; transform: scale(1.1); }
+  /* Zoom tambahan saat hover */
+  .gallery-item:hover .photo-event { transform: scale(1.22); }
+  .gallery-item:hover .photo-fashion { transform: scale(1.17); }
+  .gallery-item:hover .gallery-placeholder img:not(.photo-event):not(.photo-fashion) { transform: scale(1.08);}
+  .gallery-item:nth-child(1) .gallery-placeholder { height: 100%; padding-top: 0; }
+  .gallery-item:nth-child(2) .gallery-placeholder,
+  .gallery-item:nth-child(3) .gallery-placeholder { padding-top: 75%; }
+  .gallery-placeholder::after {
+    content: '';
+    position: absolute; 
+    inset: 0;
+
+    background: 
+    linear-gradient (
+      135deg, var(--image-glow) 0%, 
+      transparent 60%);
+  }
+  .gallery-placeholder.aerial-ph::after {
+    background: linear-gradient(135deg, rgba(110,168,201,0.07) 0%, transparent 60%);
+  }
+  .gallery-placeholder-icon {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(255,255,255,0.06);
+    font-size: 2.5rem; font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.1em; text-align: center; line-height: 1.4;
+  }
+  .gallery-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.35) 35%,
+      transparent 60%
+    );
+
+  opacity: 0;
+  transition: opacity 0.4s;
+
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+}
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-info { color: white; }
+  .gallery-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 300; }
+  .gallery-info p { font-size: 0.72rem; color: rgba(255,255,255,0.55); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* VIDEO GRID */
+  .video-section { background: var(--deep); }
+  .aerial-video-section { background: var(--black); }
+  .video-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .video-card {
+    background: var(--card); border: 1px solid var(--border);
+    overflow: hidden; transition: border-color 0.3s, transform 0.3s; cursor: pointer;
+  }
+  .video-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+  .video-card.drone-card:hover { border-color: rgba(110,168,201,0.3); }
+  .video-thumb {
+    width: 100%; padding-top: 56.25%;
+    background: var(--surface); position: relative; overflow: hidden;
+  }
+  .video-thumb::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,169,110,0.08) 0%, transparent 70%);
+  }
+  .video-thumb.aerial-thumb::before {
+    background: linear-gradient(135deg, rgba(110,168,201,0.1) 0%, transparent 70%);
+  }
+  .play-btn {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 54px; height: 54px; border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.5);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 1.1rem;
+    transition: background 0.3s, border-color 0.3s;
+    background: rgba(10,10,10,0.5);
+  }
+  .play-btn.drone-play { border-color: rgba(110,168,201,0.5); color: var(--accent-blue); }
+  .video-card:hover .play-btn { background: var(--accent); border-color: var(--accent); color: #0a0a0a; }
+  .video-card.drone-card:hover .play-btn { background: var(--accent-blue); border-color: var(--accent-blue); color: #0a0a0a; }
+  .video-info { padding: 1.25rem; }
+  .video-category { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+  .video-category.drone-cat { color: var(--accent-blue); }
+  .video-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--text); margin-bottom: 0.3rem; }
+  .video-meta { font-size: 0.75rem; color: var(--muted); }
+
+  /* ALTITUDE BADGE */
+  .altitude-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: rgba(10,10,10,0.75); border: 1px solid rgba(110,168,201,0.3);
+    color: var(--accent-blue); font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 0.3rem 0.6rem; backdrop-filter: blur(4px);
+  }
+
+  /* ── VIDEO MODAL ── */
+  .video-modal {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,0,0.96); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 2rem;
+  }
+  .video-modal.open { display: flex; }
+  .video-modal-inner { width: 100%; max-width: 900px; position: relative; }
+  .video-modal-frame { width: 100%; padding-top: 56.25%; position: relative; }
+  .video-modal-frame iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: none;
+  }
+  .video-modal-close {
+    position: fixed; top: 1.5rem; right: 2rem;
+    background: none; border: 1px solid rgba(255,255,255,0.12);
+    color: var(--muted); cursor: pointer;
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; transition: color 0.3s, border-color 0.3s;
+  }
+  .video-modal-close:hover { color: var(--text); border-color: var(--muted); }
+  .video-modal-caption { margin-top: 1rem; text-align: center; }
+  .video-modal-caption .vc-cat {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 4px;
+  }
+  .video-modal-caption .vc-cat.drone { color: var(--accent-blue); }
+  .video-modal-caption .vc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 300; color: var(--text);
+  }
+  .video-modal-caption .vc-meta { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+  /* ABOUT */
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .about-visual { position: relative; }
+  .about-portrait {
+    width: 100%; padding-top: 125%;
+    background: var(--card); border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .about-portrait img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    transform: scale(1.0); transition: transform .4s ease;
+  }
+  .about-portrait::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(150deg, rgba(201,169,110,0.08) 0%, transparent 60%);
+  }
+  .about-portrait-label {
+    position: absolute; bottom: -1px; left: -1px;
+    background: var(--accent); color: #0a0a0a;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.5rem 1rem; font-weight: 500;
+  }
+  .about-stats {
+    position: absolute; right: -2rem; top: 2rem;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .stat-pill {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 0.75rem 1.25rem; text-align: right;
+  }
+  .stat-pill .number { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--accent); line-height: 1; }
+  .stat-pill .label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .about-text .desc { color: var(--muted); font-size: 1rem; line-height: 1.9; margin-bottom: 1.5rem; }
+  .about-text .desc:last-of-type { margin-bottom: 2.5rem; }
+  .skills-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+  .skill-tag {
+    border: 1px solid var(--border); padding: 0.3rem 0.9rem;
+    font-size: 0.72rem; letter-spacing: 0.1em; color: var(--muted);
+    text-transform: uppercase; transition: border-color 0.3s, color 0.3s;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+  .skill-tag.drone-skill:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--deep); text-align: center;
+    padding: 8rem 4rem; position: relative; overflow: hidden;
+  }
+  .contact-bg { 
+    position: absolute; 
+    inset: 0; 
+    
+    background: 
+      radial-gradient(
+        ellipse at 50% 100%, 
+        var (--hero-glow) 0%,
+        transparent 60%
+      ); 
+  }
+  .contact-section .section-label { justify-content: center; }
+  .contact-section .section-label::before { display: none; }
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 300;
+    line-height: 1.1; margin-bottom: 1.5rem; position: relative;
+  }
+  .contact-tagline em { font-style: italic; color: var(--accent); }
+  .contact-desc { color: var(--muted); max-width: 480px; margin: 0 auto 3rem; font-size: 1rem; line-height: 1.8; position: relative; }
+  .contact-email {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300;
+    color: var(--text); text-decoration: none;
+    border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-bottom: 3rem;
+    transition: color 0.3s, border-color 0.3s; position: relative;
+  }
+  .contact-email:hover { color: var(--accent); border-color: var(--accent); }
+  .contact-socials { display: flex; justify-content: center; gap: 2rem; position: relative; }
+  .social-link { color: var(--muted); text-decoration: none; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.3s; }
+  .social-link:hover { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border); background: var(--black);
+  }
+  footer p { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; }
+
+  /* SECTION DIVIDER */
+  .section-sep { height: 1px; background: var(--border); margin: 0 4rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .contact-socials { flex-wrap: wrap; justify-content: center; gap: 1.5rem; padding: 0 1rem; }
+    .social-link { font-size: 0.7rem; letter-spacing: 0.15em; }
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+    section { padding: 5rem 2rem; }
+    .section-sep { margin: 0 2rem; }
+    .hero { padding: 0 2rem 4rem; }
+    .hero-scroll { display: none; }
+    .gallery-item:nth-child(1) { grid-column: span 12; grid-row: span 1; }
+    .gallery-item:nth-child(2), .gallery-item:nth-child(3) { grid-column: span 6; }
+    .gallery-item:nth-child(4), .gallery-item:nth-child(5), .gallery-item:nth-child(6) { grid-column: span 4; }
+    .video-grid { grid-template-columns: 1fr; }
+    .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .about-stats { position: static; flex-direction: row; flex-wrap: wrap; margin-top: 1rem; }
+    .contact-section { padding: 5rem 2rem; }
+    .contact-email { font-size: 1rem; word-break: break-all; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+  }
+  .nav-right {
+  display: flex;
+  align-items: center;
+  }
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  margin-left: 0.8rem;
+  }
+  /* LANGUAGE SWITCHER — MOBILE */
+.language-switcher {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .language-switcher {
+    display: flex;
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 300;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  }
+
+  .language-switcher button {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--text);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+
+    cursor: pointer;
+    transition: 
+      color 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .language-switcher button:hover {
+    color: var(--accent);
+    transform: scale(1.08);
+  }
+}
+</style>
+</head>
+<body>
+
+  <!-- LANGUAGE SWITCHER -->
+<div class="language-switcher">
+  <button id="languageToggle" onclick="toggleLanguage()">EN</button>
+</div>
+
+<nav>
+  <a href="#" class="nav-logo">Devon Nandra</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="gallery_1.html">Gallery</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <!-- DARK / LIGHT MODE -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <span class="theme-icon" id="themeIcon">☾</span>
+    </button>
+
+    <!-- MOBILE MENU -->
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#projects" onclick="closeMenu()">Projects</a>
+  <div class="mobile-menu-divider"></div>
+  <a href="gallery_1.html" onclick="closeMenu()">Gallery</a>
+  <div class="mobile-menu-divider"></div>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <div class="mobile-menu-divider"></div>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">Photographer · Videographer · Drone Pilot</div>
+  <h1 class="hero-title">Seeing the world<br>from every <em>angle</em></h1>
+  <p class="hero-sub">From ground to sky — capturing cinematic stories through photography, videography, and aerial drone work.</p>
+  <div class="hero-services">
+    <span class="hero-service-tag"><span class="dot"></span> Photography</span>
+    <span class="hero-service-tag"><span class="dot"></span> Videography</span>
+    <span class="hero-service-tag drone"><span class="dot"></span> Aerial Photo</span>
+    <span class="hero-service-tag drone"><span class="dot"></span> Aerial Video</span>
+  </div>
+  <div class="hero-cta" style="margin-top:2rem;">
+    <a href="#gallery" class="btn-primary">View Projects</a>
+    <a href="#contact" class="btn-ghost">Let’s Talk</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- PHOTOGRAPHY GALLERY -->
+<section id="projects">
+  <div id="gallery"></div>
+  <div class="section-label">01 — Photography</div>
+  <h2 class="section-title">Selected <em>stills</em></h2>
+  <p class="section-desc">A curated glimpse into moments frozen in time — portraits, landscapes, and the poetry of everyday life.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <img src="Dashboard IMG/Camera/Camera_KSN.jpg" class="photo-fashion" alt="Fashion Story">
+      </div>
+      <div class="gallery-overlay"><div class="gallery-info"><p>Portrait</p><h3>Silent Grace</h3></div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <img src="Dashboard IMG/Camera/Camera_UlunDanuBeratan.JPG" class="photo-landscape" alt="Ulun Danu Beratan Temple">
+      </div>
+      <div class="gallery-overlay"><div class="gallery-info"><p>Landscape</p><h3>Ulun Danu Beratan Temple</h3></div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <img src="Dashboard IMG/Camera/Camera_LongExsposure.jpg" class="photo-event" alt="City Nights">
+      </div>
+      <div class="gallery-overlay"><div class="gallery-info"><p>Street</p><h3>City Nights</h3></div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <img src="Dashboard IMG/Camera/Camera_MelastiEvent.jpg" class="photo-event" alt="Event Photography">
+      </div>
+      <div class="gallery-overlay"><div class="gallery-info"><p>Event</p><h3>Festival</h3></div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <img src="Dashboard IMG/Camera/Camera_FoodProduk.JPG" class="Commercial" alt="Product Shoot">
+      </div>
+      <div class="gallery-overlay"><div class="gallery-info"><p>Commercial</p><h3>Product Shoot</h3></div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <img src="Dashboard IMG/Camera/Camera_DuoPotrait.JPG" class="photo-event" alt="Event Photography">
+      </div>
+      <div class="gallery-overlay"><div class="gallery-info"><p>Editorial</p><h3>Fashion Story</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- VIDEOGRAPHY -->
+<section id="video" class="video-section">
+  <div class="section-label">02 — Videography</div>
+  <h2 class="section-title">Motion <em>work</em></h2>
+  <p class="section-desc">Stories that move — from brand films to wedding cinematography, each frame crafted with intention.</p>
+  <div class="video-grid">
+
+    <!-- Wedding Film — klik = popup video -->
+    <div class="video-card" onclick="openModal('nEkNubQjGh4','Wedding Documentary','Wedding of Sadam and Ade','1:58 — 2026',false)">
+      <div class="video-thumb">
+        <img
+          src="https://img.youtube.com/vi/nEkNubQjGh4/maxresdefault.jpg"
+          alt="Wedding of Sadam and Ade"
+          style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"
+          >
+        <div class="play-btn">&#9654;</div></div>
+      <div class="video-info">
+        <div class="video-category">Wedding Documentary</div>
+        <div class="video-title">Wedding of Sadam and Ade</div>
+        <div class="video-meta">1:58 — 2026</div>
+      </div>
+    </div>
+
+    <!-- Brand Film — ganti YOUTUBE_ID_2 dengan ID YouTube kamu nanti -->
+    <div class="video-card" onclick="openModal('YOUTUBE_ID_2','Brand Film','The Story of Origin','2:15 — 2024',false)">
+      <div class="video-thumb"><div class="play-btn">&#9654;</div></div>
+      <div class="video-info">
+        <div class="video-category">Brand Film</div>
+        <div class="video-title">The Story of Origin</div>
+        <div class="video-meta">2:15 — 2024</div>
+      </div>
+    </div>
+
+    <!-- Documentary — ganti YOUTUBE_ID_3 dengan ID YouTube kamu nanti -->
+    <div class="video-card" onclick="openModal('YOUTUBE_ID_3','Documentary','Fragments of Light','12:48 — 2023',false)">
+      <div class="video-thumb"><div class="play-btn">&#9654;</div></div>
+      <div class="video-info">
+        <div class="video-category">Documentary</div>
+        <div class="video-title">Fragments of Light</div>
+        <div class="video-meta">12:48 — 2023</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- AERIAL PHOTO -->
+<section id="aerial-photo">
+  <div class="section-label blue">03 — Aerial Photography</div>
+  <h2 class="section-title">Birds-eye <em class="blue">perspective</em></h2>
+  <p class="section-desc">Sweeping vistas and jaw-dropping compositions captured from above — a world that most people never see.</p>
+  <div class="section-badge drone-badge" style="margin-top:1.5rem;">
+    <span class="dot"></span> Drone · DJI Mini 3
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-placeholder aerial-ph">
+        <img src="Dashboard IMG/Aerial/Aerial_Agung.jpg" class="photo-event"
+        alt="Aerial Shoreline" style="object-position: center 40%;">
+      </div>
+      <div class="gallery-overlay"><div class="gallery-info"><p>Mountain · 3142m</p><h3>Mount Agung</h3></div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder aerial-ph">
+        <img src="Dashboard IMG/Aerial/Aerial_Sekumpul.jpg" class="photo-event" alt="Aerial City Grid">
+      </div>
+      <div class="gallery-overlay"><div class="gallery-info"><p>Nature · 120m</p><h3>Sekumpul Waterfall</h3></div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder aerial-ph">
+        <img src="Dashboard IMG/Aerial/Aerial_Running Club.jpg" class="photo-event" alt="Aerial Forest Canopy">
+      </div>
+      <div class="gallery-overlay"><div class="gallery-info"><p>Event · 10m</p><h3>Running Club</h3></div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder aerial-ph">
+        <img src="Dashboard IMG/Aerial/Aerial_Property.jpg" class="photo-event" alt="Aerial Outdoor Concert">
+      </div>
+      <div class="gallery-overlay"><div class="gallery-info"><p>Property · 100m</p><h3>Villa Overview</h3></div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder aerial-ph">
+        <img src="Dashboard IMG/Aerial/Aerial_Padi.JPG" class="photo-event" alt="Aerial Property">
+      </div>
+      <div class="gallery-overlay"><div class="gallery-info"><p>Nature · 100m</p><h3>Top View</h3></div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder aerial-ph">
+        <img src="Dashboard IMG/Aerial/Aerial_Rice terrace.JPG" class="photo-event" alt="Aerial Rice Terraces">
+      </div>
+      <div class="gallery-overlay"><div class="gallery-info"><p>Landscape · 100m</p><h3>Rice Terraces</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- AERIAL VIDEO -->
+<section id="aerial-video" class="aerial-video-section" style="background: var(--deep);">
+  <div class="section-label blue">04 — Aerial Videography</div>
+  <h2 class="section-title">Sky-high <em class="blue">cinema</em></h2>
+  <p class="section-desc">Cinematic drone footage that transforms landscapes, events, and properties into breathtaking moving images.</p>
+  <div class="section-badge drone-badge" style="margin-top:1.5rem;">
+    <span class="dot"></span> 4K · Stabilized · Color Graded
+  </div>
+  <div class="video-grid">
+
+    <!-- Drone 1 — ganti YOUTUBE_ID_DRONE_1 dengan ID YouTube kamu nanti -->
+    <div class="video-card drone-card" onclick="openModal('dYpCy4k-Nss','Coastal Drone','Island of Gods','— 4K — 2026',true)"">
+      <div class="video-thumb aerial-thumb">
+      <img src="Dashboard IMG/Aerial/Aerial_lakebuyan.jpg" alt="Island of Gods"
+      style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%;">
+        <div class="play-btn drone-play">&#9654;</div>
+        <div class="altitude-badge">&#8593; 120m</div>
+      </div>
+      <div class="video-info">
+        <div class="video-category drone-cat">Island of Gods</div>
+        <div class="video-title">Little clip about Bali</div>
+        <div class="video-meta">0:48 — 4K — 2026</div>
+      </div>
+    </div>
+
+    <!-- Drone 2 — ganti YOUTUBE_ID_DRONE_2 -->
+    <div class="video-card drone-card" onclick="openModal('YOUTUBE_ID_DRONE_2','Real Estate','Luxury Property Tour','2:45 — 4K — 2024',true)">
+      <div class="video-thumb aerial-thumb">
+        <div class="play-btn drone-play">&#9654;</div>
+        <div class="altitude-badge">&#8593; 80m</div>
+      </div>
+      <div class="video-info">
+        <div class="video-category drone-cat">Real Estate</div>
+        <div class="video-title">Luxury Property Tour</div>
+        <div class="video-meta">2:45 — 4K — 2024</div>
+      </div>
+    </div>
+
+    <!-- Drone 3 — ganti YOUTUBE_ID_DRONE_3 -->
+    <div class="video-card drone-card" onclick="openModal('YOUTUBE_ID_DRONE_3','Travel Film','Island from Above','5:10 — 4K — 2023',true)">
+      <div class="video-thumb aerial-thumb">
+        <div class="play-btn drone-play">&#9654;</div>
+        <div class="altitude-badge">&#8593; 100m</div>
+      </div>
+      <div class="video-info">
+        <div class="video-category drone-cat">Travel Film</div>
+        <div class="video-title">Island from Above</div>
+        <div class="video-meta">5:10 — 4K — 2023</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-portrait">
+        <img src="Dashboard IMG/Aboutme.JPG" alt="Devon Nandra">
+        <div class="about-portrait-label">Gede Devon Nandra Suastika</div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-pill"><div class="number">2+</div><div class="label">Years</div></div>
+        <div class="stat-pill"><div class="number">50+</div><div class="label">Projects</div></div>
+        <div class="stat-pill"><div class="number">5</div><div class="label">Awards</div></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">The person <em>behind</em> the lens</h2>
+      <p class="desc">Hi, I'm Devon — a visual storyteller based in Bali. I capture the world from every angle: from intimate portraits on the ground to sweeping aerial landscapes from above.</p>
+      <p class="desc">With over Two years of experience in photography, videography, and drone operations, I bring a cinematic eye to every project. My process is collaborative, unhurried, and deeply human.</p>
+      <div class="skills-list">
+        <span class="skill-tag">Portrait</span>
+        <span class="skill-tag">Landscape</span>
+        <span class="skill-tag">Wedding</span>
+        <span class="skill-tag">Commercial</span>
+        <span class="skill-tag">Documentary</span>
+        <span class="skill-tag drone-skill">Drone Pilot</span>
+        <span class="skill-tag drone-skill">Aerial Photo</span>
+        <span class="skill-tag drone-skill">Aerial Video</span>
+        <span class="skill-tag">Color Grading</span>
+        <span class="skill-tag">Post-Production</span>
+      </div>
+      <a href="#contact" class="btn-primary">Work With Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-bg"></div>
+  <div class="section-label">Contact</div>
+  <h2 class="contact-tagline">Let's create<br>something <em>beautiful</em></h2>
+  <p class="contact-desc">Whether you need ground-level photography, cinematic video, or breathtaking aerial footage — let's talk.</p>
+  <a href="mailto:gededevonnandrasuastika@gmail.com" class="contact-email">gededevonnandrasuastika@gmail.com</a>
+  <div class="contact-socials">
+    <a href="https://instagram.com/devonnstk_.dmg" target="_blank" rel="noopener noreferrer" class="social-link">Instagram</a>
+    <a href="https://www.youtube.com/@gededevonnandrasuastika8095"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="social-link">YouTube</a>
+    <a href="https://wa.me/6285190677228" target="_blank" rel="noopener noreferrer" class="social-link">WhatsApp</a>
+    <a href="#" class="social-link">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Devon Nandra. All rights reserved.</p>
+  <p>Photography · Videography · Aerial Drone — [Badung - Bali]</p>
+</footer>
+
+<!-- LANGUAGE SWITCHER -->
+<div class="language-switcher">
+  <button id="languageToggle">EN</button>
+</div>
+
+<!-- ── VIDEO MODAL POPUP ── -->
+<div class="video-modal" id="videoModal" onclick="handleModalBg(event)">
+  <button class="video-modal-close" onclick="closeModal()">✕</button>
+  <div class="video-modal-inner">
+    <div class="video-modal-frame">
+      <iframe id="modalIframe" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+    </div>
+    <div class="video-modal-caption">
+      <div class="vc-cat" id="modalCat"></div>
+      <div class="vc-title" id="modalTitle"></div>
+      <div class="vc-meta" id="modalMeta"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── HAMBURGER ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  // ── DARK / LIGHT MODE ──
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+
+// Ambil mode yang tersimpan
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'light') {
+  document.body.classList.add('light-mode');
+  themeIcon.textContent = '☀';
+}
+themeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('light-mode');
+  const isLight = document.body.classList.contains('light-mode');
+  themeIcon.textContent = isLight ? '☀' : '☾';
+  localStorage.setItem(
+    'theme',
+    isLight ? 'light' : 'dark'
+  );
+});
+
+  // ── VIDEO MODAL ──
+  function openModal(ytId, cat, title, meta, isDrone) {
+    document.getElementById('modalIframe').src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+    const catEl = document.getElementById('modalCat');
+    catEl.textContent = cat;
+    catEl.className = 'vc-cat' + (isDrone ? ' drone' : '');
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalMeta').textContent = meta;
+    document.getElementById('videoModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalIframe').src = '';
+    document.getElementById('videoModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function handleModalBg(e) {
+    if (e.target === document.getElementById('videoModal')) closeModal();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
+</body>
+</html>
