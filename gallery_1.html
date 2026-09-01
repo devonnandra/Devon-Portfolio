@@ -343,7 +343,7 @@
 <div class="page-header">
   <div class="header-label">Portfolio</div>
   <h1 class="header-title">All <em>works</em></h1>
-  <p class="header-count">Menampilkan <span id="countDisplay">0</span> karya</p>
+  <p class="header-count">Showing <span id="countDisplay">0</span> Works</p>
 </div>
 
 <div class="filter-bar">
@@ -709,7 +709,7 @@ applyTheme();
       if (show) count++;
     });
     document.getElementById('countDisplay').textContent = count;
-    document.getElementById('filterCount').textContent = count + ' karya';
+    document.getElementById('filterCount').textContent = count + ' works';
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active','active-blue'));
     const isBlue = type === 'aerial-photo' || type === 'aerial-video';
     btn.classList.add(isBlue ? 'active-blue' : 'active');
@@ -773,7 +773,7 @@ applyTheme();
   window.addEventListener('DOMContentLoaded', () => {
     const total = document.querySelectorAll('.masonry-item').length;
     document.getElementById('countDisplay').textContent = total;
-    document.getElementById('filterCount').textContent = total + ' karya';
+    document.getElementById('filterCount').textContent = total + ' works';
   });
 </script>
 </body>

@@ -103,7 +103,7 @@ body.light-mode {
 
     background: color-mix(in srgb, var(--black) 88%, transparent);
     backdrop-filter: blur(12px);
-    --webkit-backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
   .nav-logo {
     font-family: 'Cormorant Garamond', serif;
@@ -683,75 +683,101 @@ body.light-mode {
   height: 38px;
   margin-left: 0.8rem;
   }
-  /* LANGUAGE SWITCHER — MOBILE */
+
+/* =========================
+   LANGUAGE SWITCHER
+========================= */
+
 .language-switcher {
-  display: none;
+  width: 38px;
+  height: 38px;
+
+  margin-left: 0.8rem;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: var(--surface);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
 }
 
+.language-switcher button {
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--text);
+
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+
+  cursor: pointer;
+}
+
+.language-switcher:hover {
+  border-color: var(--accent);
+  transform: scale(1.05);
+}
+
+.language-switcher button:hover {
+  color: var(--accent);
+}
+
+
+/* =========================
+   MOBILE LANGUAGE SWITCHER
+========================= */
+
 @media (max-width: 900px) {
+
   .language-switcher {
-    display: flex;
-    position: fixed;
-    right: 1.25rem;
-    bottom: 1.25rem;
-    z-index: 300;
+    position: fixed !important;
 
     width: 52px;
     height: 52px;
 
+    right: 1.25rem;
+    bottom: 1.25rem;
+
+    margin: 0;
+    z-index: 9999;
     border-radius: 50%;
-    background: var(--surface);
-    border: 1px solid var(--border);
-
-    align-items: center;
-    justify-content: center;
-
     box-shadow: 0 8px 25px rgba(0,0,0,0.2);
   }
 
   .language-switcher button {
-    width: 100%;
-    height: 100%;
-
-    border: none;
-    border-radius: 50%;
-
-    background: transparent;
-    color: var(--text);
-
-    font-family: 'Inter', sans-serif;
     font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-
-    cursor: pointer;
-    transition: 
-      color 0.3s ease,
-      transform 0.3s ease;
   }
 
-  .language-switcher button:hover {
-    color: var(--accent);
-    transform: scale(1.08);
-  }
 }
 </style>
 </head>
 <body>
 
-  <!-- LANGUAGE SWITCHER -->
-<div class="language-switcher">
-  <button id="languageToggle" onclick="toggleLanguage()">EN</button>
-</div>
-
 <nav>
   <a href="#" class="nav-logo">Devon Nandra</a>
   <div class="nav-right">
     <ul class="nav-links">
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="gallery_1.html">Gallery</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="gallery_1.html" data-i18n="nav.gallery">Gallery</a></li>
+      <li><a href="#about" data-i18n="nav.about">About</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
 
     <!-- DARK / LIGHT MODE -->
@@ -769,21 +795,27 @@ body.light-mode {
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#projects" onclick="closeMenu()">Projects</a>
+  <a href="#projects" onclick="closeMenu()" data-i18n="nav.projects">Projects</a>
   <div class="mobile-menu-divider"></div>
-  <a href="gallery_1.html" onclick="closeMenu()">Gallery</a>
+  <a href="gallery_1.html" onclick="closeMenu()" data-i18n="nav.gallery">Gallery</a>
   <div class="mobile-menu-divider"></div>
-  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#about" onclick="closeMenu()" data-i18n="nav.about">About</a>
   <div class="mobile-menu-divider"></div>
-  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="#contact" onclick="closeMenu()" data-i18n="nav.contact">Contact</a>
 </div>
 
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
-  <div class="hero-eyebrow">Photographer · Videographer · Drone Pilot</div>
-  <h1 class="hero-title">Seeing the world<br>from every <em>angle</em></h1>
+  <div class="hero-eyebrow" data-i18n="hero.eyebrow">
+    Photographer · Videographer · Drone Pilot
+  </div>
+  <h1 class="hero-title">
+    <span data-i18n="hero.title1">Seeing the world</span><br>
+    <span data-i18n="hero.title2">from every </span>
+    <em data-i18n="hero.title3"> angle</em>
+  </h1>
   <p class="hero-sub">From ground to sky — capturing cinematic stories through photography, videography, and aerial drone work.</p>
   <div class="hero-services">
     <span class="hero-service-tag"><span class="dot"></span> Photography</span>
@@ -977,9 +1009,9 @@ body.light-mode {
         <div class="altitude-badge">&#8593; 80m</div>
       </div>
       <div class="video-info">
-        <div class="video-category drone-cat">Real Estate</div>
-        <div class="video-title">Luxury Property Tour</div>
-        <div class="video-meta">2:45 — 4K — 2024</div>
+        <div class="video-category drone-cat">Property Showcase</div>
+        <div class="video-title">Land Overview</div>
+        <div class="video-meta">2:45 — 4K — 2026</div>
       </div>
     </div>
 
@@ -1032,7 +1064,7 @@ body.light-mode {
         <span class="skill-tag">Color Grading</span>
         <span class="skill-tag">Post-Production</span>
       </div>
-      <a href="#contact" class="btn-primary">Work With Me</a>
+      <a href="#contact" class="btn-primary">Let's Talk</a>
     </div>
   </div>
 </section>
@@ -1062,7 +1094,7 @@ body.light-mode {
 
 <!-- LANGUAGE SWITCHER -->
 <div class="language-switcher">
-  <button id="languageToggle">EN</button>
+  <button id="languageToggle">ID</button>
 </div>
 
 <!-- ── VIDEO MODAL POPUP ── -->
@@ -1081,6 +1113,40 @@ body.light-mode {
 </div>
 
 <script>
+  // ── LANGUAGE SWITCHER ──
+  const languageToggle = document.getElementById('languageToggle');
+  const translations = {
+    id: {
+      "nav.projects": "Proyek",
+      "nav.gallery": "Galeri",
+      "nav.about": "Tentang",
+      "nav.contact": "Kontak"
+    },
+    en: {
+      "nav.projects": "Projects",
+      "nav.gallery": "Gallery",
+      "nav.about": "About",
+      "nav.contact": "Contact"
+    }
+  };
+  let currentLanguage = localStorage.getItem('language') || 'id';
+  function changeLanguage(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+      const key = element.getAttribute('data-i18n');
+      if (translations[lang][key]) {
+        element.textContent = translations[lang][key];
+      }
+    });
+    currentLanguage = lang;
+    languageToggle.textContent = lang === 'id' ? 'EN' : 'ID';
+    localStorage.setItem('language', lang);
+  }
+  changeLanguage(currentLanguage);
+  languageToggle.addEventListener('click', () => {
+    const newLanguage = currentLanguage === 'id' ? 'en' : 'id';
+    changeLanguage(newLanguage);
+  });
+
   // ── HAMBURGER ──
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
